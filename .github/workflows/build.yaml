@@ -9,10 +9,19 @@ jobs:
       pages: "write"
     runs-on: "ubuntu-latest"
     steps:
+    - name: "Secret tests"
+      uses: "actions/github-script@v9"
+      with:
+        script: |
+          if (${{ secrets.RADXA_APT_KEY_2024 == '' }} ||
+              ${{ secrets.GPG_KEY == '' }} ||
+              ${{ secrets.RADXA_APT_KEY_2026 == '' }}) {
+              core.setFailed('Required secrets are unset!');
+          }
     - name: "Checkout rsdk"
       uses: "actions/checkout@v7"
       with:
-        ref: "4c3db56dab29bdeee366d3ba9728a51c3438b177"
+        ref: "59c61e35b4b1c1b79559bb5c85a62e7b8962a6d6"
         repository: "RadxaOS-SDK/rsdk"
     - name: "Checkout current repo"
       uses: "actions/checkout@v7"
